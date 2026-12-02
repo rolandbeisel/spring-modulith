@@ -32,6 +32,7 @@ import org.springframework.amqp.support.AmqpHeaders;
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.AutoConfigureAfter;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -108,6 +109,7 @@ class RabbitEventExternalizerConfiguration {
 		}
 
 		@Bean
+		@ConditionalOnBean(OutboxEventScheduler.class)
 		OutboxEventExternalizer rabbitOutboxEventExternalizer() {
 			return externalizer;
 		}
